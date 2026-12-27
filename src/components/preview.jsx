@@ -1,22 +1,22 @@
 import '../styles/preview.css'
 
-function GeneralInfo() {
+function GeneralInfo({ info }) {
     return (
         <div className="general-prev">
-            <h1>[Full Name]</h1>
-            <p> [Email] | [Phone number] </p>
+            <h1> {(info.name === '' ? "[Full Name]" : info.name)}</h1>
+            <p> {(info.email === '' ? "[Email]" : info.email)} | {(info.phone === '' ? "[Phone number]" : info.phone)} </p>
         </div>
     )
 }
 
-function Education() {
+function Education({ education }) {
     return (
         <div className="educational-prev">
-            <p>[School name]</p>
-            <p>[Location]</p>
-            <p><b>[Degree pursued/pursuing]</b></p>
-            <p>[Start date - End date]</p>
-            <p>[Additional info]</p>
+            <p>{education.school === '' ? "[School name]" : education.school}</p>
+            <p>{education.location === '' ? "[Location]" : education.location}</p>
+            <p><b>{education.study === '' ? "[Degree pursued/pursuing]" : education.study}</b></p>
+            <p>{education["educational-start-date"] !== '' && education["educational-start-date"]} {education["educational-end-date"] !== '' && ` - ${education["educational-end-date"]}`}</p>
+            {education.moreInfo !== '' && <p>{education.moreInfo}</p>}
         </div>
     );
 }
@@ -38,11 +38,11 @@ function Experience() {
 }
 
 
-function PreviewSection() {
+function PreviewSection({ info, education }) {
     return (
         <div className="preview">
-            <GeneralInfo />
-            <Education />
+            <GeneralInfo info={info}/>
+            <Education education={education}/>
             <Experience />
         </div>
     )

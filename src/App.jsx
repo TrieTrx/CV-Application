@@ -21,7 +21,7 @@ const sample_education = {
 
 const sample_experience = [
   {
-    companyName: "McDonald",
+    company: "McDonald",
     position: "Full Stack Engineer",
     startDate: "1/6/2026",
     endDate: "4/30/2026",
@@ -42,7 +42,7 @@ function App() {
     "educational-end-date": "",
     moreInfo: ""
   });
-  let [experience, setExperience] = useState([]);
+  let [experiences, setExperiences] = useState([]);
 
   function handleInfo(e) {
     const {name, value} = e.target;
@@ -73,11 +73,48 @@ function App() {
       );
     }
   }
+  function addExperience(e) {
+    const id = crypto.randomUUID();
+    setExperiences((experiences) => {
+      return  [
+        ...experiences,
+        {
+        id: id,
+        company: "",
+        position: "",
+        "experience-start-date": "",
+        "experience-end-date": "",
+        description: ""
+        }
+      ]
+    });
+  }
+  function handleExperience(e, id) {
+    const {name, value} = e.target 
+    console.log(name, value);
+    const newExperiences = experiences.map(experience => {
+      if(experience.id === id) {
+        if(name.endsWith("date")) {
+          const [year, month, day] = value.split('-');
+          return {
+            ...experience,
+            [name]: ((month && day && year) ? month + "/" + day + "/" + year : "")
+          }
+        }
+        return {
+          ...experience,
+          [name]: value
+        }
+      }
+      return experience
+    })
+    setExperiences(newExperiences);
+  }
   
   return (
     <div id="container">
-      <InfoSection handleInfo={handleInfo} handleEducation={handleEducation}/>
-      <PreviewSection info={info} education={education}/>
+      <InfoSection handleInfo={handleInfo} handleEducation={handleEducation} handleExperiences={{experiences, addExperience, handleExperience}}/>
+      <PreviewSection info={info} education={education} experiences={experiences}/>
     </div>
   );
 }

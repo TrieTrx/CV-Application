@@ -21,29 +21,30 @@ function Education({ education }) {
     );
 }
 
-function Experience() {
+function Experience({ experiences }) {
     return (
-        <div className="experience-prev">
-            <div className="company">
-                <p>[Company name]</p>
-                <p>[Start date - End date]</p>
-            </div>
-            <p><b>[Position]</b></p>
-            <ul>
-                <li>Description 1</li>
-                <li>Description 2</li>
-            </ul>
+        <div>
+            {experiences.map(experience =>
+                <div className="experience-prev" key={experience.id}>
+                    <div className="company">
+                        <p>{experience.company === "" ? "[Company name]" : experience.company}</p>
+                        <p>{experience["experience-start-date"] !== '' && experience["experience-start-date"]} {experience["experience-end-date"] !== '' && ` - ${experience["experience-end-date"]}`}</p>
+                    </div>
+                    <p><b>{experience.position === "" ? "[Position]" : experience.position}</b></p>
+                    <ul>{experience.description !== "" && experience.description.split("\n").map((skill) =><li>{skill}</li>)}</ul>
+                </div>
+            )}
         </div>
     );
 }
 
 
-function PreviewSection({ info, education }) {
+function PreviewSection({ info, education, experiences }) {
     return (
         <div className="preview">
             <GeneralInfo info={info}/>
             <Education education={education}/>
-            <Experience />
+            <Experience experiences={experiences}/>
         </div>
     )
 }

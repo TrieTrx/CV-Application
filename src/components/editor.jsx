@@ -52,42 +52,45 @@ function Education({ handleEducation }) {
     );
 }
 
-function Experience() {
+function Experience({handleExperiences}) {
+    const { experiences, addExperience, handleExperience } = handleExperiences;
     return (
         <div>
-            <form className="experience">
-                <div>
-                    <label htmlFor="company">Company: </label><br></br>
-                    <input type="text" id="company" name="company"></input>
-                </div>
-                <div>
-                    <label htmlFor="position">Position: </label><br></br>
-                    <input type="text" id="position" name="position"></input>
-                </div>
-                <div>
-                    <label htmlFor="experience-start-date">Start date: </label><br></br>
-                    <input type="date" id="experience-start-date" name="experience-start-date"></input>
-                </div>
-                <div>
-                    <label htmlFor="experience-end-date">End date: </label><br></br>
-                    <input type="date" id="experience-end-date" name="experience-end-date"></input>
-                </div>
-                <div>
-                    <label htmlFor="description">Description:</label><br></br>
-                    <textarea placeholder="Description here" name="description"></textarea>
-                </div>
-            </form>
-            <button>Add experience</button>
+            {experiences.map(experience =>
+                <form className="experience" key={experience.id}>
+                    <div>
+                        <label htmlFor="company">Company: </label><br></br>
+                        <input type="text" id={`${experience.id}-company`} name="company" onChange={e => handleExperience(e, experience.id)}></input>
+                    </div>
+                    <div>
+                        <label htmlFor="position">Position: </label><br></br>
+                        <input type="text" id={`${experience.id}-position`} name="position" onChange={e => handleExperience(e, experience.id)}></input>
+                    </div>
+                    <div>
+                        <label htmlFor="experience-start-date">Start date: </label><br></br>
+                        <input type="date" id={`${experience.id}-experience-start-date`} name="experience-start-date" onChange={e => handleExperience(e, experience.id)}></input>
+                    </div>
+                    <div>
+                        <label htmlFor="experience-end-date">End date: </label><br></br>
+                        <input type="date" id={`${experience.id}-experience-end-date`} name="experience-end-date" onChange={e => handleExperience(e, experience.id)}></input>
+                    </div>
+                    <div>
+                        <label htmlFor="description">Description:</label><br></br>
+                        <textarea placeholder="Description here" id={`${experience.id}-description`} name="description" onChange={e => handleExperience(e, experience.id)}></textarea>
+                    </div>
+                </form>
+            )}
+            <button onClick={addExperience}>Add experience</button>
         </div>
     );
 }
 
-function InfoSection({ handleInfo, handleEducation }) {
+function InfoSection({ handleInfo, handleEducation, handleExperiences}) {
     return (
         <div className="info">
             <GeneralInfo handleInfo={handleInfo}/>
             <Education handleEducation={handleEducation}/>
-            <Experience />
+            <Experience handleExperiences={handleExperiences}/>
         </div>
     );
 }
